@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>Istanbul with kids</name><description>Family spots - indoor, outdoor, shopping, food. 26 Dec 2026.</description>
+<Folder><name>Kids &amp; play</name><open>1</open>
+<Placemark><name>Nickelodeon Play! Tersane Istanbul</name><description><![CDATA[Camiikebir Mah., Taşkızak Tersanesi Cd. No:27/1, Beyoğlu. Fully indoor theme park, ages 3-17. Adult EUR21.50 (promo), child EUR43, under-3 free. Single entry, all-day wristband.]]></description><Point><coordinates>28.955497,41.0354105,0</coordinates></Point></Placemark>
+<Placemark><name>BaBaLu Active Play Park</name><description><![CDATA[Başakşehir Mh., Süleyman Çelebi Cd., Arterium 2 No:13/A, Başakşehir. Indoor soft play 2-12 yrs, 1,350 m2. 10:00-20:00. +90 212 485 17 75]]></description><Point><coordinates>28.78794,41.1013,0</coordinates></Point></Placemark>
+<Placemark><name>Pelit Chocolate Museum</name><description><![CDATA[Koza Mah., 1638/1678 Sk. No:19, behind Akbatı AVM, Esenyurt. Chocolate sculpture museum. Daily 10:00-17:00. +90 212 411 13 00]]></description><Point><coordinates>28.66464,41.05851,0</coordinates></Point></Placemark>
+<Placemark><name>Rahmi M. Koç Museum</name><description><![CDATA[Rahmi M. Koç Cd. No:3, Hasköy, Beyoğlu. Trains, cars, boats, planes, a real submarine - lots of hands-on. TRY1,000 adult / TRY500 student. Tue-Sun 09:30-17:30, weekends to 18:00. CLOSED Mondays, 31 Dec and 1 Jan.]]></description><Point><coordinates>28.94857,41.04197,0</coordinates></Point></Placemark>
+<Placemark><name>Mosaic Lamp Workshop, Galata</name><description><![CDATA[Galata / Beyoğlu. Pin sits at Galata Tower; the exact workshop address comes with your booking. Turkish mosaic lamp making, all materials included.]]></description><Point><coordinates>28.97421,41.02564,0</coordinates></Point></Placemark>
+<Placemark><name>Arnavutköy village</name><description><![CDATA[Arnavutköy Mah., Beşiktaş. Ottoman wooden houses, cafés, waterfront. Not the Arnavutköy district out by the airport.]]></description><Point><coordinates>29.04325,41.06723,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Outdoor</name><open>1</open>
+<Placemark><name>Grand Bazaar (Kapalıçarşı)</name><description><![CDATA[Beyazıt, Fatih. Fully covered - good in rain. Closed Sundays.]]></description><Point><coordinates>28.96747,41.01096,0</coordinates></Point></Placemark>
+<Placemark><name>Spice Bazaar (Mısır Çarşısı)</name><description><![CDATA[Eminönü, Fatih. Covered market next to the ferry piers.]]></description><Point><coordinates>28.97064,41.01676,0</coordinates></Point></Placemark>
+<Placemark><name>Vialand Theme Park</name><description><![CDATA[Yeşilpınar, Eyüpsultan. Mostly outdoor rides - dry day only. +90 850 210 8563, vialand.com]]></description><Point><coordinates>28.92355,41.07133,0</coordinates></Point></Placemark>
+<Placemark><name>Galataport</name><description><![CDATA[Karaköy, Beyoğlu. Partly covered; hold small kids' hands by the water. +90 444 52 66, galataport.com]]></description><Point><coordinates>28.98003,41.0241,0</coordinates></Point></Placemark>
+<Placemark><name>Tersane Istanbul waterfront</name><description><![CDATA[Golden Horn, Kasımpaşa. Same complex as Nickelodeon - cafés, Rixos, waterfront walk.]]></description><Point><coordinates>28.955497,41.0354105,0</coordinates></Point></Placemark>
+<Placemark><name>Bebek Sahili</name><description><![CDATA[Bebek, Beşiktaş. Waterfront walk with a playground.]]></description><Point><coordinates>29.04396,41.07902,0</coordinates></Point></Placemark>
+<Placemark><name>İstinye Park (open-air area)</name><description><![CDATA[Sarıyer. Open-air shopping streets attached to the mall, big kids' play area.]]></description><Point><coordinates>29.03264,41.11033,0</coordinates></Point></Placemark>
+<Placemark><name>Bosphorus Cruise, Eminönü pier</name><description><![CDATA[Boats leave from Eminönü İskelesi, Fatih. Short 1.5-2 h tours or the long 6 h line.]]></description><Point><coordinates>28.97627,41.01713,0</coordinates></Point></Placemark>
+<Placemark><name>Extreme Istanbul Adventure Park</name><description><![CDATA[Huzur Mah., Maslak Ayazağa Cd. No:4, Sarıyer (UNIQ Istanbul).]]></description><Point><coordinates>29.00786,41.10803,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Indoor</name><open>1</open>
+<Placemark><name>MOI Park (Mall of Istanbul)</name><description><![CDATA[Mall of Istanbul, Ziya Gökalp Mah., Başakşehir. Indoor rides inside the mall. +90 212 801 10 60, moipark.com.tr]]></description><Point><coordinates>28.80756,41.06323,0</coordinates></Point></Placemark>
+<Placemark><name>Zorlu Center playground</name><description><![CDATA[Levazım, Beşiktaş. Outdoor playground by the mall; covered food hall next door.]]></description><Point><coordinates>29.01804,41.06649,0</coordinates></Point></Placemark>
+<Placemark><name>Marmara Forum</name><description><![CDATA[Osmaniye, Çobançeşme Koşuyolu Cd. No:3, Bakırköy. Big family mall, 3.4 km from the hotel.]]></description><Point><coordinates>28.88591,40.99678,0</coordinates></Point></Placemark>
+<Placemark><name>Forum Istanbul</name><description><![CDATA[Kocatepe Mah., Paşa Cd., Bayrampaşa. Legoland and Sea Life here closed 1 Jan 2025. Bubble Planet opens here January 2027.]]></description><Point><coordinates>28.89766,41.04684,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Shopping</name><open>1</open>
+<Placemark><name>İstinye Park (mall)</name><description><![CDATA[Pınar Mah., Sarıyer. Opened 2007, the classic upscale mall.]]></description><Point><coordinates>29.03264,41.11033,0</coordinates></Point></Placemark>
+<Placemark><name>Özdilek Park</name><description><![CDATA[Esentepe Mah., Şişli.]]></description><Point><coordinates>29.01096,41.07726,0</coordinates></Point></Placemark>
+<Placemark><name>Zeruj Port</name><description><![CDATA[Asım Kazancıgil Cd., Kazlıçeşme, Zeytinburnu - walking distance from the hotel.]]></description><Point><coordinates>28.91405,41.00287,0</coordinates></Point></Placemark>
+<Placemark><name>Fatih shopping area</name><description><![CDATA[Fatih district centre - bazaar-adjacent shopping streets.]]></description><Point><coordinates>28.97587,41.00638,0</coordinates></Point></Placemark>
+<Placemark><name>Venezia Mega Outlet</name><description><![CDATA[Eski Edirne Asfaltı, Karadeniz Mah., Gaziosmanpaşa. Outlet, Venice canal theme.]]></description><Point><coordinates>28.87784,41.08012,0</coordinates></Point></Placemark>
+<Placemark><name>Koru Florya (new, Aug 2026)</name><description><![CDATA[Florya, Bakırköy, on the E5. Newest big indoor mall near you, 220+ brands, opened Aug 2026. 15 min from the hotel.]]></description><Point><coordinates>28.78345,40.98427,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Food</name><open>1</open>
+<Placemark><name>Güllüoğlu Baklava, Karaköy</name><description><![CDATA[Kemankeş Karamustafa Paşa, Kemankeş Cd. No:67, Beyoğlu. The baklava stop.]]></description><Point><coordinates>28.9786,41.02402,0</coordinates></Point></Placemark>
+</Folder>
+</Document></kml>

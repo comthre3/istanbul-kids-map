@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111418">
+<title>Istanbul with kids</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{--bar:rgba(18,20,24,.92);--fg:#f3f5f7;--mut:#9aa4b0;--line:rgba(255,255,255,.14)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#0e1013;color:var(--fg);
+    font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+  #map{position:absolute;inset:0;z-index:0}
+  header{position:fixed;z-index:900;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
+    background:linear-gradient(180deg,rgba(10,12,15,.96),rgba(10,12,15,.72) 70%,transparent);
+    pointer-events:none}
+  header h1{margin:0;font-size:17px;font-weight:650;letter-spacing:.01em}
+  header p{margin:2px 0 0;font-size:12px;color:var(--mut)}
+  .chips{position:fixed;z-index:900;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);
+    display:flex;gap:8px;padding:2px 14px 6px;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;
+    background:var(--bar);border:1px solid var(--line);color:var(--fg);font-size:13px;font-weight:550;
+    backdrop-filter:blur(14px);cursor:pointer;transition:opacity .15s}
+  .chip.off{opacity:.42}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip b{font-weight:600;opacity:.6;font-variant-numeric:tabular-nums}
+  .sheetToggle{position:fixed;z-index:900;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);
+    background:var(--bar);border:1px solid var(--line);color:var(--fg);border-radius:999px;
+    padding:11px 16px;font-size:13px;font-weight:600;backdrop-filter:blur(14px);cursor:pointer}
+  #sheet{position:fixed;z-index:950;left:0;right:0;bottom:0;max-height:62vh;overflow-y:auto;
+    background:rgba(14,16,20,.97);backdrop-filter:blur(20px);
+    border-radius:18px 18px 0 0;border-top:1px solid var(--line);
+    padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);transform:translateY(101%);
+    transition:transform .28s cubic-bezier(.32,.72,0,1)}
+  #sheet.open{transform:translateY(0)}
+  .grab{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin:2px auto 10px}
+  .card{display:flex;gap:11px;padding:11px 8px;border-radius:12px;text-decoration:none;color:inherit}
+  .card:active{background:rgba(255,255,255,.06)}
+  .cd{width:11px;height:11px;border-radius:50%;flex:none;margin-top:5px}
+  .ct{min-width:0}
+  .cn{font-weight:600;font-size:14px}
+  .cm{font-size:12px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .leaflet-popup-content-wrapper{background:rgba(20,23,28,.97);color:var(--fg);border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid var(--line)}
+  .leaflet-popup-tip{background:rgba(20,23,28,.97)}
+  .leaflet-popup-content{margin:12px 14px;font:14px/1.45 -apple-system,system-ui,sans-serif;max-width:250px}
+  .pop h3{margin:0 0 3px;font-size:15px}
+  .pop .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 7px;border-radius:99px;color:#0e1013;margin-bottom:7px}
+  .pop p{margin:6px 0 10px;font-size:13px;color:#c9d1d9}
+  .pop a{display:inline-block;padding:9px 13px;border-radius:999px;background:#f3f5f7;color:#0e1013;
+    font-size:13px;font-weight:650;text-decoration:none}
+  .leaflet-control-attribution{background:rgba(0,0,0,.35)!important;color:#8b949e!important;font-size:9px!important}
+  .leaflet-control-attribution a{color:#8b949e!important}
+</style></head><body>
+<div id="map"></div>
+<header><h1>Istanbul with kids</h1><p id="sub"></p></header>
+<div class="chips" id="chips"></div>
+<button class="sheetToggle" id="toggle">List</button>
+<div id="sheet"><div class="grab"></div><div id="list"></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const PTS = [{"n": "Nickelodeon Play! Tersane Istanbul", "la": 41.0354105, "lo": 28.955497, "note": "Camiikebir Mah., Taşkızak Tersanesi Cd. No:27/1, Beyoğlu. Fully indoor theme park, ages 3-17. Adult EUR21.50 (promo), child EUR43, under-3 free. Single entry, all-day wristband.", "cat": "kids"}, {"n": "BaBaLu Active Play Park", "la": 41.1013, "lo": 28.78794, "note": "Başakşehir Mh., Süleyman Çelebi Cd., Arterium 2 No:13/A, Başakşehir. Indoor soft play 2-12 yrs, 1,350 m2. 10:00-20:00. +90 212 485 17 75", "cat": "kids"}, {"n": "Pelit Chocolate Museum", "la": 41.05851, "lo": 28.66464, "note": "Koza Mah., 1638/1678 Sk. No:19, behind Akbatı AVM, Esenyurt. Chocolate sculpture museum. Daily 10:00-17:00. +90 212 411 13 00", "cat": "kids"}, {"n": "Rahmi M. Koç Museum", "la": 41.04197, "lo": 28.94857, "note": "Rahmi M. Koç Cd. No:3, Hasköy, Beyoğlu. Trains, cars, boats, planes, a real submarine - lots of hands-on. TRY1,000 adult / TRY500 student. Tue-Sun 09:30-17:30, weekends to 18:00. CLOSED Mondays, 31 Dec and 1 Jan.", "cat": "kids"}, {"n": "Mosaic Lamp Workshop, Galata", "la": 41.02564, "lo": 28.97421, "note": "Galata / Beyoğlu. Pin sits at Galata Tower; the exact workshop address comes with your booking. Turkish mosaic lamp making, all materials included.", "cat": "kids"}, {"n": "Arnavutköy village", "la": 41.06723, "lo": 29.04325, "note": "Arnavutköy Mah., Beşiktaş. Ottoman wooden houses, cafés, waterfront. Not the Arnavutköy district out by the airport.", "cat": "kids"}, {"n": "Grand Bazaar (Kapalıçarşı)", "la": 41.01096, "lo": 28.96747, "note": "Beyazıt, Fatih. Fully covered - good in rain. Closed Sundays.", "cat": "outdoor"}, {"n": "Spice Bazaar (Mısır Çarşısı)", "la": 41.01676, "lo": 28.97064, "note": "Eminönü, Fatih. Covered market next to the ferry piers.", "cat": "outdoor"}, {"n": "Vialand Theme Park", "la": 41.07133, "lo": 28.92355, "note": "Yeşilpınar, Eyüpsultan. Mostly outdoor rides - dry day only. +90 850 210 8563, vialand.com", "cat": "outdoor"}, {"n": "Galataport", "la": 41.0241, "lo": 28.98003, "note": "Karaköy, Beyoğlu. Partly covered; hold small kids' hands by the water. +90 444 52 66, galataport.com", "cat": "outdoor"}, {"n": "Tersane Istanbul waterfront", "la": 41.0354105, "lo": 28.955497, "note": "Golden Horn, Kasımpaşa. Same complex as Nickelodeon - cafés, Rixos, waterfront walk.", "cat": "outdoor"}, {"n": "Bebek Sahili", "la": 41.07902, "lo": 29.04396, "note": "Bebek, Beşiktaş. Waterfront walk with a playground.", "cat": "outdoor"}, {"n": "İstinye Park (open-air area)", "la": 41.11033, "lo": 29.03264, "note": "Sarıyer. Open-air shopping streets attached to the mall, big kids' play area.", "cat": "outdoor"}, {"n": "Bosphorus Cruise, Eminönü pier", "la": 41.01713, "lo": 28.97627, "note": "Boats leave from Eminönü İskelesi, Fatih. Short 1.5-2 h tours or the long 6 h line.", "cat": "outdoor"}, {"n": "Extreme Istanbul Adventure Park", "la": 41.10803, "lo": 29.00786, "note": "Huzur Mah., Maslak Ayazağa Cd. No:4, Sarıyer (UNIQ Istanbul).", "cat": "outdoor"}, {"n": "MOI Park (Mall of Istanbul)", "la": 41.06323, "lo": 28.80756, "note": "Mall of Istanbul, Ziya Gökalp Mah., Başakşehir. Indoor rides inside the mall. +90 212 801 10 60, moipark.com.tr", "cat": "indoor"}, {"n": "Zorlu Center playground", "la": 41.06649, "lo": 29.01804, "note": "Levazım, Beşiktaş. Outdoor playground by the mall; covered food hall next door.", "cat": "indoor"}, {"n": "Marmara Forum", "la": 40.99678, "lo": 28.88591, "note": "Osmaniye, Çobançeşme Koşuyolu Cd. No:3, Bakırköy. Big family mall, 3.4 km from the hotel.", "cat": "indoor"}, {"n": "Forum Istanbul", "la": 41.04684, "lo": 28.89766, "note": "Kocatepe Mah., Paşa Cd., Bayrampaşa. Legoland and Sea Life here closed 1 Jan 2025. Bubble Planet opens here January 2027.", "cat": "indoor"}, {"n": "İstinye Park (mall)", "la": 41.11033, "lo": 29.03264, "note": "Pınar Mah., Sarıyer. Opened 2007, the classic upscale mall.", "cat": "shopping"}, {"n": "Özdilek Park", "la": 41.07726, "lo": 29.01096, "note": "Esentepe Mah., Şişli.", "cat": "shopping"}, {"n": "Zeruj Port", "la": 41.00287, "lo": 28.91405, "note": "Asım Kazancıgil Cd., Kazlıçeşme, Zeytinburnu - walking distance from the hotel.", "cat": "shopping"}, {"n": "Fatih shopping area", "la": 41.00638, "lo": 28.97587, "note": "Fatih district centre - bazaar-adjacent shopping streets.", "cat": "shopping"}, {"n": "Venezia Mega Outlet", "la": 41.08012, "lo": 28.87784, "note": "Eski Edirne Asfaltı, Karadeniz Mah., Gaziosmanpaşa. Outlet, Venice canal theme.", "cat": "shopping"}, {"n": "Koru Florya (new, Aug 2026)", "la": 40.98427, "lo": 28.78345, "note": "Florya, Bakırköy, on the E5. Newest big indoor mall near you, 220+ brands, opened Aug 2026. 15 min from the hotel.", "cat": "shopping"}, {"n": "Güllüoğlu Baklava, Karaköy", "la": 41.02402, "lo": 28.9786, "note": "Kemankeş Karamustafa Paşa, Kemankeş Cd. No:67, Beyoğlu. The baklava stop.", "cat": "food"}], CATS = {"kids": ["Kids & play", "#f76707"], "outdoor": ["Outdoor", "#2f9e44"], "indoor": ["Indoor", "#1c7ed6"], "shopping": ["Shopping", "#7048e8"], "food": ["Food", "#d6336c"]}, HOTEL = {"n": "Mövenpick Marmara Sea", "la": 40.98659, "lo": 28.90718};
+const map = L.map('map',{zoomControl:false,attributionControl:true}).setView([41.03,28.96],11);
+L.control.zoom({position:'bottomleft'}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+  maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+
+const layers={},counts={};
+Object.keys(CATS).forEach(k=>{layers[k]=L.layerGroup().addTo(map);counts[k]=0;});
+
+function dirLink(la,lo){return 'https://www.google.com/maps/dir/?api=1&destination='+la+','+lo;}
+function popup(p,color){
+  return `<div class="pop"><span class="tag" style="background:${color}">${CATS[p.cat][0]}</span>
+    <h3>${p.n}</h3><p>${p.note}</p>
+    <a href="${dirLink(p.la,p.lo)}">Directions</a></div>`;
+}
+PTS.forEach(p=>{
+  counts[p.cat]=(counts[p.cat]||0)+1;
+  const color=CATS[p.cat][1];
+  const m=L.circleMarker([p.la,p.lo],{radius:9,color:'#0e1013',weight:2,fillColor:color,fillOpacity:1})
+    .addTo(layers[p.cat]).bindPopup(popup(p,color),{closeButton:true});
+  m.bindTooltip(p.n,{direction:'top',offset:[0,-8]});
+});
+L.circleMarker([HOTEL.la,HOTEL.lo],{radius:10,color:'#0e1013',weight:3,fillColor:'#ffd43b',fillOpacity:1})
+ .addTo(map).bindPopup(`<div class="pop"><span class="tag" style="background:#ffd43b">Base</span>
+   <h3>${HOTEL.n}</h3><p>Kazlıçeşme, Zeytinburnu - your hotel.</p>
+   <a href="${dirLink(HOTEL.la,HOTEL.lo)}">Directions</a></div>`);
+
+document.getElementById('sub').textContent =
+  PTS.length+' places + hotel - tap a pin, or open the list';
+
+const chips=document.getElementById('chips');
+Object.entries(CATS).forEach(([k,[label,color]])=>{
+  const c=document.createElement('div');
+  c.className='chip';
+  c.innerHTML=`<span class="dot" style="background:${color}"></span>${label} <b>${counts[k]||0}</b>`;
+  c.onclick=()=>{
+    if(map.hasLayer(layers[k])){map.removeLayer(layers[k]);c.classList.add('off');}
+    else{map.addLayer(layers[k]);c.classList.remove('off');}
+  };
+  chips.appendChild(c);
+});
+
+const list=document.getElementById('list');
+PTS.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(p=>{
+  const a=document.createElement('a');
+  a.className='card'; a.href=dirLink(p.la,p.lo); a.target='_blank'; a.rel='noopener';
+  a.innerHTML=`<span class="cd" style="background:${CATS[p.cat][1]}"></span>
+    <span class="ct"><div class="cn">${p.n}</div><div class="cm">${p.note}</div></span>`;
+  a.onclick=()=>{ map.setView([p.la,p.lo],15); closeSheet(); };
+  list.appendChild(a);
+});
+
+const sheet=document.getElementById('sheet'),toggle=document.getElementById('toggle');
+function closeSheet(){sheet.classList.remove('open');toggle.textContent='List';}
+toggle.onclick=()=>{sheet.classList.toggle('open');toggle.textContent=sheet.classList.contains('open')?'Map':'List';};
+
+const b=L.latLngBounds(PTS.map(p=>[p.la,p.lo]));b.extend([HOTEL.la,HOTEL.lo]);
+map.fitBounds(b,{padding:[60,60]});
+setTimeout(()=>map.invalidateSize(),250);
+window.addEventListener('resize',()=>map.invalidateSize());
+</script></body></html>
